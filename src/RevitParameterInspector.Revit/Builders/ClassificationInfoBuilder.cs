@@ -1,5 +1,6 @@
 using Autodesk.Revit.DB;
 using RevitParameterInspector.Dictionary;
+using RevitParameterInspector.Revit.Compatibility;
 using CoreModels = RevitParameterInspector.Core.Models;
 
 namespace RevitParameterInspector.Revit.Builders;
@@ -152,7 +153,7 @@ public static class ClassificationInfoBuilder
             return null;
         }
 
-        var idValue = category.Id.Value;
+        var idValue = RevitCompatibility.GetIdValue(category.Id);
         return idValue >= 0 ? null : (BuiltInCategory)(int)idValue;
     }
 }

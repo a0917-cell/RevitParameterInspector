@@ -20,8 +20,12 @@
   </PropertyGroup>
 
   <!-- Resolve which Revit version this TFM+property combination targets. -->
-  <PropertyGroup Condition="'$(TargetFramework)'=='net48'">
+  <!-- net48 covers Revit 2023 and 2024; 2024 stays the default, 2023 needs -p:RevitVersion=2023. -->
+  <PropertyGroup Condition="'$(TargetFramework)'=='net48' AND '$(RevitVersion)'==''">
     <EffectiveRevitVersion>2024</EffectiveRevitVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)'=='net48' AND '$(RevitVersion)'!=''">
+    <EffectiveRevitVersion>$(RevitVersion)</EffectiveRevitVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(TargetFramework)'=='net8.0-windows' AND '$(RevitVersion)'==''">
     <EffectiveRevitVersion>2025</EffectiveRevitVersion>
@@ -30,6 +34,9 @@
     <EffectiveRevitVersion>$(RevitVersion)</EffectiveRevitVersion>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(EffectiveRevitVersion)'=='2023'">
+    <DefineConstants>$(DefineConstants);REVIT2023</DefineConstants>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(EffectiveRevitVersion)'=='2024'">
     <DefineConstants>$(DefineConstants);REVIT2024;REVIT2024_OR_GREATER</DefineConstants>
   </PropertyGroup>

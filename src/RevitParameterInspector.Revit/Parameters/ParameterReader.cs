@@ -139,7 +139,7 @@ public static class ParameterReader
                 StorageType.Integer => parameter.AsInteger().ToString(CultureInfo.InvariantCulture),
                 StorageType.Double => parameter.AsDouble().ToString(CultureInfo.InvariantCulture),
                 StorageType.String => parameter.AsString(),
-                StorageType.ElementId => parameter.AsElementId()?.Value.ToString(CultureInfo.InvariantCulture),
+                StorageType.ElementId => ToIdString(parameter.AsElementId()),
                 _ => null,
             };
         }
@@ -148,6 +148,10 @@ public static class ParameterReader
             return null;
         }
     }
+
+    /// <summary>ElementId storage width differs across Revit versions - go through the seam.</summary>
+    private static string? ToIdString(ElementId? id) =>
+        id is null ? null : RevitCompatibility.GetIdValue(id).ToString(CultureInfo.InvariantCulture);
 
     private static string? SafeGetValueDisplay(Parameter parameter)
     {

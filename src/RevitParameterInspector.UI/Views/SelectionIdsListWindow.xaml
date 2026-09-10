@@ -1,7 +1,7 @@
 <Window x:Class="RevitParameterInspector.UI.Views.SelectionIdsListWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Selection Ids List Extra"
+        Title="選取元件 ID 清單"
         SizeToContent="WidthAndHeight"
         MinWidth="320" MaxWidth="560"
         WindowStartupLocation="CenterOwner"

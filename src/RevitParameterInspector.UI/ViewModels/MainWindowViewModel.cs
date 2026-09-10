@@ -29,7 +29,7 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
     private string _viewSheetScanStatusMessage = string.Empty;
     private bool _isViewSheetContextTabActive;
 
-    private const string AllScopesOption = "All";
+    private const string AllScopesOption = "全部";
 
     public ElementContextSnapshot Snapshot { get; private set; } = null!;
 
@@ -220,7 +220,7 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
         _viewSheetScanInProgress = false;
         _viewSheetScanStatusMessage = string.Empty;
         DictionaryTerms = snapshot.Dictionary;
-        DictionaryCountsText = $"Resolved Terms: {snapshot.Dictionary.Count}    Unresolved Terms: {snapshot.UnresolvedDictionaryTerms.Count}";
+        DictionaryCountsText = $"已解析詞條：{snapshot.Dictionary.Count}    未解析詞條：{snapshot.UnresolvedDictionaryTerms.Count}";
         UnresolvedDictionaryTermsText = BuildUnresolvedTermsText(snapshot.UnresolvedDictionaryTerms);
         SelectedDictionaryApiNames.Clear();
         SelectedDictionaryLocalizedNames.Clear();
@@ -283,7 +283,7 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
     public void BeginViewSheetScan()
     {
         ViewSheetScanInProgress = true;
-        ViewSheetScanStatusMessage = "Scanning project-wide views... this can take a while on large projects.";
+        ViewSheetScanStatusMessage = "掃描全專案視圖中…大型專案可能要等一段時間。";
     }
 
     /// <summary>
@@ -299,7 +299,7 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
 
         if (scannedItems is null)
         {
-            ViewSheetScanStatusMessage = errorMessage ?? "View / Sheet scan failed.";
+            ViewSheetScanStatusMessage = errorMessage ?? "視圖／圖紙掃描失敗。";
             return;
         }
 
@@ -313,7 +313,7 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
             .ToList();
         RawJson = JsonExporter.Serialize(Snapshot);
         AiContext = AiContextComposer.Build(Snapshot);
-        ViewSheetScanStatusMessage = $"Scan complete: {newItems.Count} additional row(s) found.";
+        ViewSheetScanStatusMessage = $"掃描完成：新增 {newItems.Count} 筆。";
 
         OnPropertyChanged(nameof(ViewSheetContextRows));
         OnPropertyChanged(nameof(RawJson));
@@ -393,16 +393,16 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
         var identity = snapshot.Identity;
         return new List<FieldRow>
         {
-            new("Element Id", identity?.ElementIdString ?? string.Empty),
-            new("Unique Id", identity?.UniqueId ?? string.Empty),
-            new("Class Name", identity?.ClassName ?? string.Empty),
-            new("Category", identity?.CategoryName ?? string.Empty),
-            new("Built-in Category", identity?.BuiltInCategory ?? string.Empty),
-            new("Name", identity?.Name ?? string.Empty),
-            new("Family", identity?.FamilyName ?? string.Empty),
-            new("Type", identity?.TypeName ?? string.Empty),
-            new("Document", identity?.DocumentTitle ?? string.Empty),
-            new("Is Linked Element", identity?.IsLinkedElement.ToString() ?? string.Empty),
+            new("元件 ID", identity?.ElementIdString ?? string.Empty),
+            new("唯一 ID", identity?.UniqueId ?? string.Empty),
+            new("類別名稱", identity?.ClassName ?? string.Empty),
+            new("類別", identity?.CategoryName ?? string.Empty),
+            new("內建類別", identity?.BuiltInCategory ?? string.Empty),
+            new("名稱", identity?.Name ?? string.Empty),
+            new("元件庫", identity?.FamilyName ?? string.Empty),
+            new("類型", identity?.TypeName ?? string.Empty),
+            new("文件", identity?.DocumentTitle ?? string.Empty),
+            new("是否連結元件", identity?.IsLinkedElement.ToString() ?? string.Empty),
         };
     }
 

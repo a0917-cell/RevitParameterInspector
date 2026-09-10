@@ -10,19 +10,19 @@
             <Setter Property="Foreground" Value="#FF0066CC" />
             <Setter Property="TextDecorations" Value="Underline" />
             <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="ToolTip" Value="Double-click to inspect this element" />
+            <Setter Property="ToolTip" Value="連按兩下檢視此元件" />
         </Style>
     </Window.Resources>
     <DockPanel Margin="8">
         <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0" LastChildFill="False">
             <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
-                <Button Content="Reselect" Padding="10,4" Click="OnReselectClick" />
-                <Button Content="Scan Project-Wide Views"
+                <Button Content="重新選取" Padding="10,4" Click="OnReselectClick" ToolTip="Reselect" />
+                <Button Content="掃描全專案視圖"
                         Padding="10,4"
                         Margin="8,0,0,0"
                         Click="OnScanViewSheetClick"
                         IsEnabled="{Binding CanScanViewSheetContext}"
-                        ToolTip="Scans every view in the project for elements with no owner view (e.g. walls/columns/beams). Only enabled on the View / Sheet Context tab, for elements not yet scanned." />
+                        ToolTip="Scan Project-Wide Views：針對沒有所屬視圖的元件（牆、柱、梁等）掃遍專案每一張視圖。僅在「視圖／圖紙關聯」分頁且尚未掃描時可用。" />
                 <TextBlock Text="{Binding StatusMessage}"
                            VerticalAlignment="Center"
                            Margin="10,0,0,0"
@@ -37,17 +37,17 @@
                            MaxWidth="220" />
             </StackPanel>
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                <Button Content="Export JSON" Padding="10,4" Margin="0,0,8,0" Click="OnExportJsonClick" />
-                <Button Content="Export Markdown" Padding="10,4" Margin="0,0,8,0" Click="OnExportMarkdownClick" />
-                <Button Content="Export Excel" Padding="10,4" Margin="0,0,8,0" Click="OnExportExcelClick" />
-                <Button Content="Copy AI Context" Padding="10,4" Margin="0,0,8,0" Click="OnCopyAiContextClick" />
-                <Button Content="Copy JSON" Padding="10,4" Click="OnCopyJsonClick" />
+                <Button Content="匯出 JSON" Padding="10,4" Margin="0,0,8,0" Click="OnExportJsonClick" />
+                <Button Content="匯出 Markdown" Padding="10,4" Margin="0,0,8,0" Click="OnExportMarkdownClick" />
+                <Button Content="匯出 Excel" Padding="10,4" Margin="0,0,8,0" Click="OnExportExcelClick" />
+                <Button Content="複製 AI 情境" Padding="10,4" Margin="0,0,8,0" Click="OnCopyAiContextClick" />
+                <Button Content="複製 JSON" Padding="10,4" Click="OnCopyJsonClick" />
             </StackPanel>
         </DockPanel>
 
         <TabControl x:Name="MainTabControl" SelectionChanged="OnMainTabControlSelectionChanged">
 
-        <TabItem Header="Summary">
+        <TabItem Header="總覽">
             <DataGrid ItemsSource="{Binding SummaryRows}"
                       AutoGenerateColumns="False"
                       IsReadOnly="True"
@@ -55,7 +55,7 @@
                       GridLinesVisibility="Horizontal"
                       CanUserAddRows="False">
                 <DataGrid.Columns>
-                    <DataGridTemplateColumn Header="Export" Width="60">
+                    <DataGridTemplateColumn Header="匯出" Width="60">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
@@ -63,18 +63,18 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    <DataGridTextColumn Header="Field" Binding="{Binding Field}" Width="220" />
-                    <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="*" />
+                    <DataGridTextColumn Header="欄位" Binding="{Binding Field}" Width="220" />
+                    <DataGridTextColumn Header="值" Binding="{Binding Value}" Width="*" />
                 </DataGrid.Columns>
             </DataGrid>
         </TabItem>
 
-        <TabItem Header="Parameters">
+        <TabItem Header="參數">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
-                    <TextBlock Text="Search:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <TextBlock Text="搜尋：" VerticalAlignment="Center" Margin="0,0,4,0" />
                     <TextBox Text="{Binding ParameterSearchText, UpdateSourceTrigger=PropertyChanged}" Width="260" Margin="0,0,16,0" />
-                    <TextBlock Text="Scope:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <TextBlock Text="範圍：" VerticalAlignment="Center" Margin="0,0,4,0" />
                     <ComboBox ItemsSource="{Binding ParameterScopeOptions}" SelectedItem="{Binding SelectedParameterScope}" Width="100" />
                 </StackPanel>
                 <DataGrid ItemsSource="{Binding FilteredParameters}"
@@ -84,7 +84,7 @@
                           GridLinesVisibility="Horizontal"
                           CanUserAddRows="False">
                     <DataGrid.Columns>
-                        <DataGridTemplateColumn Header="Export" Width="60">
+                        <DataGridTemplateColumn Header="匯出" Width="60">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
@@ -92,24 +92,24 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="Name" Binding="{Binding Record.Name}" Width="160" />
-                        <DataGridTextColumn Header="Localized Name" Binding="{Binding Record.LocalizedName}" Width="120" />
-                        <DataGridTextColumn Header="Scope" Binding="{Binding Record.Scope}" Width="70" />
-                        <DataGridTextColumn Header="Value" Binding="{Binding Record.ValueDisplay}" Width="140" />
-                        <DataGridTextColumn Header="Raw Value" Binding="{Binding Record.ValueRaw}" Width="100" />
-                        <DataGridTextColumn Header="Storage Type" Binding="{Binding Record.StorageType}" Width="90" />
-                        <DataGridTextColumn Header="Built-in Parameter" Binding="{Binding Record.BuiltInParameter}" Width="160" />
-                        <DataGridTextColumn Header="Kind" Binding="{Binding Record.ParameterKind}" Width="100" />
-                        <DataGridTextColumn Header="Read Only" Binding="{Binding Record.IsReadOnly}" Width="70" />
-                        <DataGridTextColumn Header="Has Value" Binding="{Binding Record.HasValue}" Width="70" />
-                        <DataGridTextColumn Header="API Path" Binding="{Binding Record.ApiPath}" Width="160" />
-                        <DataGridTextColumn Header="Description" Binding="{Binding Record.Description}" Width="*" />
+                        <DataGridTextColumn Header="名稱" Binding="{Binding Record.Name}" Width="160" />
+                        <DataGridTextColumn Header="在地化名稱" Binding="{Binding Record.LocalizedName}" Width="120" />
+                        <DataGridTextColumn Header="範圍" Binding="{Binding Record.Scope}" Width="70" />
+                        <DataGridTextColumn Header="值" Binding="{Binding Record.ValueDisplay}" Width="140" />
+                        <DataGridTextColumn Header="原始值" Binding="{Binding Record.ValueRaw}" Width="100" />
+                        <DataGridTextColumn Header="儲存型別" Binding="{Binding Record.StorageType}" Width="90" />
+                        <DataGridTextColumn Header="內建參數" Binding="{Binding Record.BuiltInParameter}" Width="160" />
+                        <DataGridTextColumn Header="種類" Binding="{Binding Record.ParameterKind}" Width="100" />
+                        <DataGridTextColumn Header="唯讀" Binding="{Binding Record.IsReadOnly}" Width="70" />
+                        <DataGridTextColumn Header="有值" Binding="{Binding Record.HasValue}" Width="70" />
+                        <DataGridTextColumn Header="API 路徑" Binding="{Binding Record.ApiPath}" Width="160" />
+                        <DataGridTextColumn Header="說明" Binding="{Binding Record.Description}" Width="*" />
                     </DataGrid.Columns>
                 </DataGrid>
             </DockPanel>
         </TabItem>
 
-        <TabItem Header="Geometry">
+        <TabItem Header="幾何">
             <DataGrid ItemsSource="{Binding GeometryRows}"
                       AutoGenerateColumns="False"
                       IsReadOnly="True"
@@ -117,7 +117,7 @@
                       GridLinesVisibility="Horizontal"
                       CanUserAddRows="False">
                 <DataGrid.Columns>
-                    <DataGridTemplateColumn Header="Export" Width="60">
+                    <DataGridTemplateColumn Header="匯出" Width="60">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
@@ -125,13 +125,13 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    <DataGridTextColumn Header="Field" Binding="{Binding Field}" Width="220" />
-                    <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="*" />
+                    <DataGridTextColumn Header="欄位" Binding="{Binding Field}" Width="220" />
+                    <DataGridTextColumn Header="值" Binding="{Binding Value}" Width="*" />
                 </DataGrid.Columns>
             </DataGrid>
         </TabItem>
 
-        <TabItem Header="Location">
+        <TabItem Header="位置">
             <DataGrid ItemsSource="{Binding LocationRows}"
                       AutoGenerateColumns="False"
                       IsReadOnly="True"
@@ -139,7 +139,7 @@
                       GridLinesVisibility="Horizontal"
                       CanUserAddRows="False">
                 <DataGrid.Columns>
-                    <DataGridTemplateColumn Header="Export" Width="60">
+                    <DataGridTemplateColumn Header="匯出" Width="60">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
@@ -147,13 +147,13 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    <DataGridTextColumn Header="Field" Binding="{Binding Field}" Width="220" />
-                    <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="*" />
+                    <DataGridTextColumn Header="欄位" Binding="{Binding Field}" Width="220" />
+                    <DataGridTextColumn Header="值" Binding="{Binding Value}" Width="*" />
                 </DataGrid.Columns>
             </DataGrid>
         </TabItem>
 
-        <TabItem Header="Relationships">
+        <TabItem Header="關聯">
             <DataGrid ItemsSource="{Binding RelationshipRows}"
                       AutoGenerateColumns="False"
                       IsReadOnly="True"
@@ -161,7 +161,7 @@
                       GridLinesVisibility="Horizontal"
                       CanUserAddRows="False">
                 <DataGrid.Columns>
-                    <DataGridTemplateColumn Header="Export" Width="60">
+                    <DataGridTemplateColumn Header="匯出" Width="60">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
@@ -169,8 +169,8 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    <DataGridTextColumn Header="Field" Binding="{Binding Field}" Width="220" />
-                    <DataGridTemplateColumn Header="Value" Width="*">
+                    <DataGridTextColumn Header="欄位" Binding="{Binding Field}" Width="220" />
+                    <DataGridTemplateColumn Header="值" Width="*">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <Grid>
@@ -218,10 +218,10 @@
             </DataGrid>
         </TabItem>
 
-        <TabItem Header="View / Sheet Context">
+        <TabItem x:Name="ViewSheetContextTab" Header="視圖／圖紙關聯">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Bottom"
-                           Text="No View / Sheet context found."
+                           Text="找不到視圖／圖紙關聯。"
                            Margin="0,6,0,0"
                            Foreground="Gray">
                     <TextBlock.Style>
@@ -242,7 +242,7 @@
                           GridLinesVisibility="Horizontal"
                           CanUserAddRows="False">
                     <DataGrid.Columns>
-                        <DataGridTemplateColumn Header="Export" Width="60">
+                        <DataGridTemplateColumn Header="匯出" Width="60">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
@@ -250,9 +250,9 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="Context Type" Binding="{Binding ContextType}" Width="120" />
-                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="280" />
-                        <DataGridTemplateColumn Header="ElementId" Width="110">
+                        <DataGridTextColumn Header="關聯類型" Binding="{Binding ContextType}" Width="120" />
+                        <DataGridTextColumn Header="名稱" Binding="{Binding Name}" Width="280" />
+                        <DataGridTemplateColumn Header="元件 ID" Width="110">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <Grid>
@@ -285,13 +285,13 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="Additional Info" Binding="{Binding AdditionalInfo}" Width="*" />
+                        <DataGridTextColumn Header="附加資訊" Binding="{Binding AdditionalInfo}" Width="*" />
                     </DataGrid.Columns>
                 </DataGrid>
             </DockPanel>
         </TabItem>
 
-        <TabItem Header="Dictionary">
+        <TabItem Header="術語字典">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
                     <TextBlock Text="{Binding DictionaryCountsText}" VerticalAlignment="Center" FontWeight="Bold" />
@@ -307,16 +307,16 @@
                     <StackPanel Grid.Column="0">
                         <DockPanel Margin="0,0,0,2" LastChildFill="False">
                             <TextBlock DockPanel.Dock="Left"
-                                       Text="Select DictionaryTermInfo:"
+                                       Text="已選字典詞條："
                                        FontWeight="Bold"
                                        VerticalAlignment="Center" />
                             <Button DockPanel.Dock="Right"
-                                    Content="Copy ID &amp; Localized Name"
+                                    Content="複製 ID 與在地化名稱"
                                     Padding="8,2"
                                     Margin="6,0,0,0"
                                     Click="OnCopyIdAndLocalizedNameClick" />
                             <Button DockPanel.Dock="Right"
-                                    Content="Copy ID &amp; API Name"
+                                    Content="複製 ID 與 API 名稱"
                                     Padding="8,2"
                                     Click="OnCopyIdAndApiNameClick" />
                         </DockPanel>
@@ -328,9 +328,9 @@
                     <!-- Unresolved terms -->
                     <StackPanel Grid.Column="2">
                         <DockPanel Margin="0,0,0,2" LastChildFill="False">
-                            <TextBlock DockPanel.Dock="Left" Text="Unresolved Terms:" FontWeight="Bold" VerticalAlignment="Center" />
+                            <TextBlock DockPanel.Dock="Left" Text="未解析詞條：" FontWeight="Bold" VerticalAlignment="Center" />
                             <Button DockPanel.Dock="Right"
-                                    Content="Copy Unresolved Terms"
+                                    Content="複製未解析詞條"
                                     Padding="8,2"
                                     Click="OnCopyUnresolvedTermsClick" />
                         </DockPanel>
@@ -352,20 +352,20 @@
                           SelectionMode="Extended"
                           SelectionChanged="OnDictionaryTermsSelectionChanged">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="API Name" Binding="{Binding ApiName}" Width="160" />
-                        <DataGridTextColumn Header="Localized Name" Binding="{Binding LocalizedName}" Width="120" />
-                        <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="100" />
-                        <DataGridTextColumn Header="Locale" Binding="{Binding Locale}" Width="70" />
-                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="110" />
-                        <DataGridTextColumn Header="Source" Binding="{Binding Source}" Width="90" />
-                        <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" />
-                        <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="160" />
+                        <DataGridTextColumn Header="API 名稱" Binding="{Binding ApiName}" Width="160" />
+                        <DataGridTextColumn Header="在地化名稱" Binding="{Binding LocalizedName}" Width="120" />
+                        <DataGridTextColumn Header="類別" Binding="{Binding Category}" Width="100" />
+                        <DataGridTextColumn Header="語系" Binding="{Binding Locale}" Width="70" />
+                        <DataGridTextColumn Header="狀態" Binding="{Binding Status}" Width="110" />
+                        <DataGridTextColumn Header="來源" Binding="{Binding Source}" Width="90" />
+                        <DataGridTextColumn Header="說明" Binding="{Binding Description}" Width="*" />
+                        <DataGridTextColumn Header="備註" Binding="{Binding Notes}" Width="160" />
                     </DataGrid.Columns>
                 </DataGrid>
             </DockPanel>
         </TabItem>
 
-        <TabItem Header="AI Context">
+        <TabItem Header="AI 情境">
             <TextBox Text="{Binding AiContext, Mode=OneWay}"
                      IsReadOnly="True"
                      FontFamily="Consolas"
@@ -375,18 +375,18 @@
                      HorizontalScrollBarVisibility="Auto" />
         </TabItem>
 
-        <TabItem Header="About Me">
+        <TabItem Header="關於">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel Margin="24" MaxWidth="620" HorizontalAlignment="Left">
                     <TextBlock Text="RevitParameterInspector" FontSize="22" FontWeight="Bold" />
                     <TextBlock Text="{Binding VersionText}" Margin="0,4,0,0" Foreground="Gray" />
 
-                    <TextBlock Text="Created by" Margin="0,18,0,0" Foreground="Gray" />
+                    <TextBlock Text="作者" Margin="0,18,0,0" Foreground="Gray" />
                     <TextBlock Text="Layton Luo" FontSize="16" FontWeight="SemiBold" />
 
                     <TextBlock Margin="0,14,0,0"
                                TextWrapping="Wrap"
-                               Text="Open-source Revit element context inspector for developers, AI-assisted workflows, and BIM automation." />
+                               Text="開源的 Revit 元件情境檢視工具，面向開發者、AI 輔助流程與 BIM 自動化。" />
 
                     <TextBlock Text="GitHub" Margin="0,18,0,0" FontWeight="SemiBold" />
                     <TextBlock>
@@ -400,7 +400,7 @@
                                    RequestNavigate="OnHyperlinkNavigate">https://www.linkedin.com/in/layton-luo-55228a253</Hyperlink>
                     </TextBlock>
 
-                    <TextBlock Text="Facebook Fans Page" Margin="0,10,0,0" FontWeight="SemiBold" />
+                    <TextBlock Text="Facebook 粉絲專頁" Margin="0,10,0,0" FontWeight="SemiBold" />
                     <TextBlock>
                         <Hyperlink NavigateUri="https://www.facebook.com/profile.php?id=61560198794512&amp;locale=zh_TW"
                                    RequestNavigate="OnHyperlinkNavigate">https://www.facebook.com/profile.php?id=61560198794512&amp;locale=zh_TW</Hyperlink>
@@ -412,17 +412,17 @@
                                    RequestNavigate="OnHyperlinkNavigate">https://www.youtube.com/@BIMANIA-vs8jp</Hyperlink>
                     </TextBlock>
 
-                    <TextBlock Text="Community Resources" Margin="0,26,0,0" FontSize="16" FontWeight="Bold" />
+                    <TextBlock Text="社群資源" Margin="0,26,0,0" FontSize="16" FontWeight="Bold" />
 
                     <TextBlock Text="Taiwan BIM MCP Community（台灣 BIM MCP 社群）" Margin="0,14,0,0" FontWeight="SemiBold" TextWrapping="Wrap" />
-                    <TextBlock TextWrapping="Wrap" Text="Taiwan's leading BIM + MCP knowledge-sharing community." />
+                    <TextBlock TextWrapping="Wrap" Text="台灣最具代表性的 BIM + MCP 知識共享社群。" />
                     <TextBlock>
                         <Hyperlink NavigateUri="https://shuotao.github.io/REVIT_MCP_study/docs/BIM_MCP/index.html"
                                    RequestNavigate="OnHyperlinkNavigate">https://shuotao.github.io/REVIT_MCP_study/docs/BIM_MCP/index.html</Hyperlink>
                     </TextBlock>
 
                     <TextBlock Text="Taiwan AEC Open Knowledge Base（台灣 AEC 開源知識庫）" Margin="0,14,0,0" FontWeight="SemiBold" TextWrapping="Wrap" />
-                    <TextBlock TextWrapping="Wrap" Text="Open-source knowledge base for Architecture, Engineering, and Construction professionals in Taiwan." />
+                    <TextBlock TextWrapping="Wrap" Text="面向台灣建築、工程與營建實務者的開源知識庫。" />
                     <TextBlock>
                         <Hyperlink NavigateUri="https://h30190.github.io/HJPLUS_Taiwan_Architect_KB/"
                                    RequestNavigate="OnHyperlinkNavigate">https://h30190.github.io/HJPLUS_Taiwan_Architect_KB/</Hyperlink>
@@ -431,7 +431,7 @@
                     <TextBlock Margin="0,22,0,0"
                                TextWrapping="Wrap"
                                Foreground="Gray"
-                               Text="Thank you for supporting RevitParameterInspector. Community contributions, bug reports, dictionary improvements, and feature suggestions are welcome." />
+                               Text="感謝使用 RevitParameterInspector。歡迎社群貢獻、錯誤回報、字典修正與功能建議。" />
                 </StackPanel>
             </ScrollViewer>
         </TabItem>

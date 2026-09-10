@@ -39,11 +39,11 @@ public partial class MainWindow : Window
     {
         if (_reselectHandler is null)
         {
-            _viewModel.StatusMessage = "Reselect is not available in this session.";
+            _viewModel.StatusMessage = "本次工作階段無法重新選取。";
             return;
         }
 
-        _viewModel.StatusMessage = "Reselecting...";
+        _viewModel.StatusMessage = "重新選取中…";
         _reselectHandler.RequestReselect(OnReselectCompleted);
     }
 
@@ -66,11 +66,11 @@ public partial class MainWindow : Window
         e.Handled = true;
         if (_reselectHandler is null)
         {
-            _viewModel.StatusMessage = "Inspect by ID is not available in this session.";
+            _viewModel.StatusMessage = "本次工作階段無法依 ID 檢視。";
             return;
         }
 
-        _viewModel.StatusMessage = $"Inspecting element {elementId}...";
+        _viewModel.StatusMessage = $"檢視元件 {elementId} 中…";
         _reselectHandler.RequestInspectById(elementId, OnReselectCompleted);
     }
 
@@ -85,7 +85,7 @@ public partial class MainWindow : Window
         {
             if (result.Snapshot is null)
             {
-                _viewModel.StatusMessage = result.ErrorMessage ?? "Reselect failed.";
+                _viewModel.StatusMessage = result.ErrorMessage ?? "重新選取失敗。";
                 return;
             }
 
@@ -93,9 +93,9 @@ public partial class MainWindow : Window
             var name = result.Snapshot.Identity?.Name ?? result.Snapshot.Identity?.ElementIdString ?? "?";
             _viewModel.StatusMessage = result.SourceType switch
             {
-                ReselectSourceType.ActiveView => $"Reloaded from active view: {name}",
-                ReselectSourceType.ById => $"Inspected element by id: {name}",
-                _ => $"Reloaded from selected element: {name}",
+                ReselectSourceType.ActiveView => $"已從目前視圖重載：{name}",
+                ReselectSourceType.ById => $"已依 ID 檢視元件：{name}",
+                _ => $"已從選取的元件重載：{name}",
             };
         });
     }
@@ -110,14 +110,14 @@ public partial class MainWindow : Window
     {
         if (_viewSheetScanHandler is null)
         {
-            _viewModel.CompleteViewSheetScan(null, "View / Sheet scan is not available in this session.");
+            _viewModel.CompleteViewSheetScan(null, "本次工作階段無法執行視圖／圖紙掃描。");
             return;
         }
 
         var elementId = _viewModel.Snapshot.Identity?.ElementId ?? 0;
         if (elementId <= 0)
         {
-            _viewModel.CompleteViewSheetScan(null, "No element id available to scan.");
+            _viewModel.CompleteViewSheetScan(null, "沒有可供掃描的元件 ID。");
             return;
         }
 
@@ -144,8 +144,10 @@ public partial class MainWindow : Window
             return;
         }
 
-        var isViewSheetContextTab = tabControl.SelectedItem is System.Windows.Controls.TabItem tabItem
-            && Equals(tabItem.Header, "View / Sheet Context");
+        // Compared by reference against the named TabItem, never against its Header text -
+        // the header is a translated, user-facing string, and matching on it would silently
+        // stop enabling the Scan button the moment the wording changed.
+        var isViewSheetContextTab = ReferenceEquals(tabControl.SelectedItem, ViewSheetContextTab);
         _viewModel.SetViewSheetContextTabActive(isViewSheetContextTab);
     }
 
@@ -157,7 +159,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, $"Failed to copy JSON: {ex.Message}", "RevitParameterInspector", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, $"複製 JSON 失敗：{ex.Message}", "RevitParameterInspector", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
@@ -169,7 +171,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, $"Failed to copy AI context: {ex.Message}", "RevitParameterInspector", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, $"複製 AI 情境失敗：{ex.Message}", "RevitParameterInspector", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
@@ -181,7 +183,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, $"Failed to copy unresolved terms: {ex.Message}", "RevitParameterInspector", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, $"複製未解析詞條失敗：{ex.Message}", "RevitParameterInspector", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
@@ -198,16 +200,16 @@ public partial class MainWindow : Window
     }
 
     private void OnCopyIdAndApiNameClick(object sender, RoutedEventArgs e) =>
-        CopySelectedDictionaryNames("API Name", _viewModel.SelectedDictionaryApiNames);
+        CopySelectedDictionaryNames("API 名稱", _viewModel.SelectedDictionaryApiNames);
 
     private void OnCopyIdAndLocalizedNameClick(object sender, RoutedEventArgs e) =>
-        CopySelectedDictionaryNames("Localized Name", _viewModel.SelectedDictionaryLocalizedNames);
+        CopySelectedDictionaryNames("在地化名稱", _viewModel.SelectedDictionaryLocalizedNames);
 
     private void CopySelectedDictionaryNames(string label, IReadOnlyCollection<string> names)
     {
         if (names.Count == 0)
         {
-            _viewModel.StatusMessage = "No dictionary rows selected.";
+            _viewModel.StatusMessage = "尚未選取字典詞條。";
             return;
         }
 
@@ -217,7 +219,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, $"Failed to copy {label}: {ex.Message}", "RevitParameterInspector", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, $"複製{label}失敗：{ex.Message}", "RevitParameterInspector", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
@@ -230,20 +232,20 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, $"Failed to open link: {ex.Message}", "RevitParameterInspector", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, $"開啟連結失敗：{ex.Message}", "RevitParameterInspector", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
         e.Handled = true;
     }
 
     private void OnExportJsonClick(object sender, RoutedEventArgs e) =>
-        RunExport("json", "JSON files (*.json)|*.json", JsonExporter.ExportToFile);
+        RunExport("json", "JSON 檔案 (*.json)|*.json", JsonExporter.ExportToFile);
 
     private void OnExportMarkdownClick(object sender, RoutedEventArgs e) =>
-        RunExport("md", "Markdown files (*.md)|*.md", MarkdownExporter.ExportToFile);
+        RunExport("md", "Markdown 檔案 (*.md)|*.md", MarkdownExporter.ExportToFile);
 
     private void OnExportExcelClick(object sender, RoutedEventArgs e) =>
-        RunExport("xlsx", "Excel files (*.xlsx)|*.xlsx", ExcelExporter.ExportToFile);
+        RunExport("xlsx", "Excel 檔案 (*.xlsx)|*.xlsx", ExcelExporter.ExportToFile);
 
     private void RunExport(string extension, string filter, Func<ElementContextSnapshot, string, string> export)
     {
@@ -262,12 +264,12 @@ public partial class MainWindow : Window
         try
         {
             var savedPath = export(snapshot, dialog.FileName);
-            MessageBox.Show(this, $"Exported to:\n{savedPath}", "RevitParameterInspector", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(this, $"已匯出至：\n{savedPath}", "RevitParameterInspector", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
             // Export failures must never crash Revit (HANDOFF Section 35).
-            MessageBox.Show(this, $"Export failed: {ex.Message}", "RevitParameterInspector", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, $"匯出失敗：{ex.Message}", "RevitParameterInspector", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 }
